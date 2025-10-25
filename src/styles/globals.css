@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Ubuntu font from local assets */
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/assets/fonts/Ubuntu-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/assets/fonts/Ubuntu-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  src: url('/assets/fonts/Ubuntu-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-neutral-alabaster font-ubuntu text-body font-normal text-neutral-gray;
+  }
+
+  html {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  /* Custom button styles */
+  .btn-primary {
+    @apply bg-primary-blue text-white px-6 py-3 rounded-lg font-medium hover:opacity-80 transition-opacity;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-neutral-gray font-medium hover:text-primary-blue transition-colors;
+  }
+
+  .btn-confirm {
+    @apply bg-primary-purple text-white px-8 py-3 rounded-lg font-medium hover:opacity-80 transition-opacity;
+  }
+
+  /* Form styles */
+  .form-input {
+    @apply w-full px-4 py-3 border border-neutral-light-purple rounded-lg font-medium text-primary-blue placeholder:text-neutral-gray focus:border-primary-purple focus:outline-none;
+  }
+
+  .form-input.error {
+    @apply border-primary-red;
+  }
+
+  .form-label {
+    @apply block text-primary-blue font-normal mb-2;
+  }
+
+  .form-error {
+    @apply text-primary-red text-xs font-medium mt-1;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-neutral-light-purple p-4;
+  }
+
+  .card.selected {
+    @apply border-primary-purple bg-neutral-very-light-blue;
+  }
+
+  /* Checkbox styles */
+  .checkbox-addon {
+    @apply flex items-center p-4 border border-neutral-light-purple rounded-lg hover:border-primary-purple transition-colors;
+  }
+
+  .checkbox-addon.selected {
+    @apply border-primary-purple bg-neutral-very-light-blue;
+  }
+
+  /* Custom checkbox styling */
+  .custom-checkbox {
+    @apply appearance-none w-5 h-5 border-2 border-neutral-light-purple rounded cursor-pointer transition-all relative;
+  }
+
+  .custom-checkbox:checked {
+    @apply bg-primary-purple border-primary-purple;
+  }
+
+  .custom-checkbox:focus {
+    @apply ring-2 ring-primary-purple ring-offset-2 outline-none;
+  }
+
+  /* Alternative: CSS-only checkmark */
+  .custom-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background-image: url('@/icon/icon-checkmark.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+}
